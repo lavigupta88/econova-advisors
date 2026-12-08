@@ -87,6 +87,31 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
+  /* ---- Tabs (Accreditation Documentation Support) ---- */
+  const accredTabButtons = document.querySelectorAll('.accred-tabs__btn');
+  const accredTabPanels = document.querySelectorAll('.accred-tabs__panel');
+
+  accredTabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('aria-controls');
+
+      accredTabButtons.forEach(otherBtn => {
+        otherBtn.classList.remove('is-active');
+        otherBtn.setAttribute('aria-selected', 'false');
+      });
+
+      accredTabPanels.forEach(panel => {
+        const isTarget = panel.id === targetId;
+        panel.classList.toggle('is-active', isTarget);
+        panel.hidden = !isTarget;
+      });
+
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+    });
+  });
+
+
   /* ---- FAQ Accordions ---- */
   document.querySelectorAll('.faq__trigger').forEach(trigger => {
     trigger.addEventListener('click', () => {
