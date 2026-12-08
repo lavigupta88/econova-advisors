@@ -814,13 +814,6 @@ h1, h2, h3, h4 {
 .ads-section {
   margin-bottom: 2.5rem;
 }
-.ads-section__header {
-  text-align: center;
-  margin-bottom: 1.75rem;
-}
-.ads-section__header .section__eyebrow {
-  margin-bottom: 0;
-}
 .ads__grid {
   display: grid;
   grid-template-columns: 1fr;
